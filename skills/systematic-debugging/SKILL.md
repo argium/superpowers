@@ -223,7 +223,7 @@ If you catch yourself thinking:
 
 **ALL of these mean: STOP. Return to Phase 1.**
 
-**If 3+ fixes failed:** Stop editing and run a fresh-eyes diagnosis (see Phase 4.5)
+**If 3+ fixes failed:** Stop editing and run a fresh-eyes diagnosis (see Phase 4, step 5)
 
 ## your human partner's Signals You're Doing It Wrong
 

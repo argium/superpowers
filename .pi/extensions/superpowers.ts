@@ -15,13 +15,16 @@ let cachedBootstrap: string | null | undefined;
 
 export default function superpowersPiExtension(pi: ExtensionAPI) {
 	let injectBootstrap = true;
+	let bootstrapTimestamp = Date.now();
 
 	pi.on("session_start", async () => {
 		injectBootstrap = true;
+		bootstrapTimestamp = Date.now();
 	});
 
 	pi.on("session_compact", async () => {
 		injectBootstrap = true;
+		bootstrapTimestamp = Date.now();
 	});
 
 	// Inject on each request because the bootstrap is not saved in session history.
@@ -36,7 +39,7 @@ export default function superpowersPiExtension(pi: ExtensionAPI) {
 		const bootstrapMessage = {
 			role: "user" as const,
 			content: [{ type: "text" as const, text: bootstrap }],
-			timestamp: Date.now(),
+			timestamp: bootstrapTimestamp,
 		};
 
 		const insertAt = bootstrapInsertionIndex(event.messages);
